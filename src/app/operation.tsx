@@ -19,6 +19,7 @@ import { categoriesDepense, categoriesVente } from '@/constants/categories';
 import { couleurs, espaces, rayons } from '@/constants/colors';
 import { police } from '@/constants/typo';
 import { dateIso, formaterMontant, lireNombre } from '@/utils/format';
+import ChampDate from '@/components/ChampDate';
 
 type Sens = 'depense' | 'vente';
 type Elevage = { id: number; nom: string; icone: string };
@@ -34,7 +35,7 @@ export default function Operation() {
   const [libelle, setLibelle] = useState('');
   const [quantite, setQuantite] = useState('1');
   const [prix, setPrix] = useState('');
-  const [hier, setHier] = useState(false);
+     const [date, setDate] = useState(dateIso(0));
   const [tente, setTente] = useState(false);
   const [enregistre, setEnregistre] = useState(false);
 
@@ -79,7 +80,7 @@ export default function Operation() {
       `INSERT INTO transactions
          (elevage_id, sens, categorie, libelle, quantite, prix_unitaire, date)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [elevageId, sens, categorie, libelle.trim() || nomCategorie, q, p, dateIso(hier ? 1 : 0)]
+      [elevageId, sens, categorie, libelle.trim() || nomCategorie, q, p, date]
     );
     setEnregistre(true);
     setTimeout(() => router.back(), 700);
@@ -210,13 +211,9 @@ export default function Operation() {
           </View>
         </View>
 
-        <View style={styles.groupe}>
-          <Text style={styles.label}>Date</Text>
-          <View style={styles.grille}>
-            <Puce nom="Aujourd’hui" actif={!hier} couleur={couleurMode} onPress={() => setHier(false)} />
-            <Puce nom="Hier" actif={hier} couleur={couleurMode} onPress={() => setHier(true)} />
-          </View>
-        </View>
+           <ChampDate valeur={date} onChange={setDate} couleur={couleurMode} />
+
+
       </ScrollView>
 
       <SafeAreaView edges={['bottom']} style={styles.pied}>

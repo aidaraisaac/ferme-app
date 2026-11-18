@@ -29,6 +29,8 @@ export default function RootLayout() {
     <SQLiteProvider databaseName="ferme.db" onInit={migrerBase}>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="operation" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="evenement" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="ajouter" options={{ presentation: 'modal' }} />
       </Stack>
     </SQLiteProvider>
   );

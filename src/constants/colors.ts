@@ -16,6 +16,7 @@ export const couleurs = {
   indigoVif: '#9AA8F2',
   feuilleClair: '#DDEFE3',
   indigoClair: '#E1E5F4',
+  oeuf: '#F5B700',
 };
 
 export const espaces = { xs: 4, s: 8, m: 16, l: 24, xl: 32 };

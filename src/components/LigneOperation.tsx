@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
 import IconeAnimal from '@/components/IconeAnimal';
 import { trouverCategorie } from '@/constants/categories';
 import { couleurs, espaces } from '@/constants/colors';
@@ -6,13 +6,15 @@ import { police } from '@/constants/typo';
 import type { Operation } from '@/db/requetes';
 import { formaterMontant, libelleDate } from '@/utils/format';
 
-export default function LigneOperation({ operation: o }: { operation: Operation }) {
+type Props = { operation: Operation; onPress?: () => void };
+
+export default function LigneOperation({ operation: o, onPress }: Props) {
   const vente = o.sens === 'vente';
   const couleur = vente ? couleurs.feuille : couleurs.indigo;
   const categorie = trouverCategorie(o.sens, o.categorie);
 
-  return (
-    <View style={styles.ligne}>
+  const contenu = (
+    <>
       <View
         style={[
           styles.pastille,
@@ -30,8 +32,22 @@ export default function LigneOperation({ operation: o }: { operation: Operation 
       <Text style={[styles.montant, { color: couleur }]}>
         {vente ? '+' : '−'} {formaterMontant(o.montant)}
       </Text>
-    </View>
+    </>
   );
+
+  if (onPress) {
+    return (
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityHint="Ouvre l’option de suppression"
+        style={styles.ligne}
+      >
+        {contenu}
+      </Pressable>
+    );
+  }
+  return <View style={styles.ligne}>{contenu}</View>;
 }
 
 const styles = StyleSheet.create({
